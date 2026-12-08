@@ -1,0 +1,33 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "dev.vardic/uk-data",
+  "title": "Vardic UK data",
+  "description": "UK vehicle, MOT, company, sanctions, EORI, postcode and fuel price data from official sources.",
+  "version": "1.2.1",
+  "websiteUrl": "https://vardic.dev/docs/ai-agents",
+  "repository": {
+    "url": "https://github.com/vardic-dev/uk-data-mcp",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://vardic.dev/brand/icon-512.png",
+      "mimeType": "image/png",
+      "sizes": ["512x512"]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.vardic.dev/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Optional. Clients that support OAuth sign in to a Vardic account instead. Otherwise: Bearer followed by your Vardic API key (free at https://vardic.dev/signup); a sandbox key is free and returns sample data.",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}
